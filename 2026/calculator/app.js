@@ -12,14 +12,12 @@ document.addEventListener('DOMContentLoaded', () => {
     const resultsContainer = document.getElementById('results-container');
     const resultsBody = document.getElementById('results-body');
 
-    // Stats elements
     const elTotal = document.getElementById('total-score');
     const elCorrect = document.getElementById('total-correct');
     const elIncorrect = document.getElementById('total-incorrect');
     const elSkipped = document.getElementById('total-skipped');
     const elCancelled = document.getElementById('total-cancelled');
 
-    // Safe Persistence: Load last selected shift (Wrapped in try-catch for strict browsers)
     try {
         const savedShift = localStorage.getItem('keamSelectedShift');
         if (savedShift && ANSWER_KEYS[savedShift]) {
@@ -35,7 +33,6 @@ document.addEventListener('DOMContentLoaded', () => {
         } catch (err) {}
     });
 
-    // UI Updates: Cross-cancel inputs & show filename
     htmlPasteArea.addEventListener('input', () => {
         if(htmlPasteArea.value.trim() !== "") {
             fileUpload.value = ""; 
@@ -52,7 +49,6 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     });
 
-    // Calculation Trigger
     calculateBtn.addEventListener('click', () => {
         try {
             const selectedShift = shiftSelect.value;
@@ -72,7 +68,6 @@ document.addEventListener('DOMContentLoaded', () => {
                 return;
             }
 
-            // UX: Button Loading State
             calculateBtn.disabled = true;
             btnText.innerText = "Processing Data...";
             resultsContainer.classList.add('hidden');
@@ -100,7 +95,6 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     });
 
-    // Clear Data Functionality
     clearBtn.addEventListener('click', () => {
         htmlPasteArea.value = "";
         fileUpload.value = "";
@@ -110,19 +104,16 @@ document.addEventListener('DOMContentLoaded', () => {
         resultsContainer.classList.remove('slide-up');
     });
 
-    // Print / PDF Functionality
     printBtn.addEventListener('click', () => {
         window.print();
     });
 
-    // Share / Copy Results Functionality
     copyBtn.addEventListener('click', () => {
         const shiftName = shiftSelect.options[shiftSelect.selectedIndex].text;
         const textToCopy = `🎯 My KEAM 2026 Score\n\n📌 Shift: ${shiftName}\n🏆 Total Score: ${elTotal.innerText}\n\n✅ Correct: ${elCorrect.innerText}\n❌ Incorrect: ${elIncorrect.innerText}\n⏭️ Skipped: ${elSkipped.innerText}\n\nCheck your score here: https://keam.nimd.me/2026/calculator`;
         
         navigator.clipboard.writeText(textToCopy).then(() => {
             const originalContent = copyBtn.innerHTML;
-            // Change button to success state
             copyBtn.innerHTML = `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--success)" stroke-width="2"><polyline points="20 6 9 17 4 12"></polyline></svg> Copied!`;
             copyBtn.style.color = 'var(--success)';
             
@@ -142,14 +133,12 @@ document.addEventListener('DOMContentLoaded', () => {
 
     function extractAndCalculate(htmlString, masterKey) {
         try {
-            // Validation: Did they paste text instead of HTML?
             if (!htmlString.toLowerCase().includes("<table") && !htmlString.toLowerCase().includes("<tbody")) {
                 alert("❌ It looks like you pasted regular text. Please make sure you copy the raw 'View Source' HTML code.");
                 resetButton();
                 return;
             }
 
-            // Safe DOM Parsing
             const parser = new DOMParser();
             const doc = parser.parseFromString(htmlString, 'text/html');
             
@@ -162,7 +151,6 @@ document.addEventListener('DOMContentLoaded', () => {
                     const qNo = cols[0].innerText.trim();
                     const ans = cols[1].innerText.trim().toUpperCase();
                     
-                    // Only store row if the first column is strictly a numeric question ID
                     if (/^\d+$/.test(qNo)) {
                         studentResponses[qNo] = ans; 
                     }
@@ -175,12 +163,10 @@ document.addEventListener('DOMContentLoaded', () => {
                 return;
             }
 
-            // Engine Variables
             let score = 0, correct = 0, incorrect = 0, skipped = 0, cancelled = 0;
             let tableRowsHTML = "";
             const skippedVariants = ["", "-", "--", "NOT ANSWERED", "UNANSWERED", "BLANK"];
 
-            // Iterate master key
             for (const [qNo, officialAns] of Object.entries(masterKey)) {
                 const studentAns = studentResponses[qNo] !== undefined ? studentResponses[qNo] : "";
                 
@@ -217,7 +203,6 @@ document.addEventListener('DOMContentLoaded', () => {
                 `;
             }
 
-            // Render DOM
             animateValue(elTotal, 0, score, 800);
             animateValue(elCorrect, 0, correct, 600);
             animateValue(elIncorrect, 0, incorrect, 600);
@@ -226,10 +211,8 @@ document.addEventListener('DOMContentLoaded', () => {
             
             resultsBody.innerHTML = tableRowsHTML;
             
-            // Reset Button
             resetButton();
 
-            // Unhide and trigger reveal
             resultsContainer.classList.remove('hidden');
             resultsContainer.classList.add('slide-up');
             
@@ -244,7 +227,6 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     }
 
-    // Number Counter Animation Function
     function animateValue(obj, start, end, duration) {
         let startTimestamp = null;
         const step = (timestamp) => {

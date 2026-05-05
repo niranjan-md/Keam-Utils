@@ -1,6 +1,6 @@
 :root {
-    --bg-base: #09090b; /* Deep zinc */
-    --panel-bg: #18181b; /* Increased contrast from background */
+    --bg-base: #09090b;
+    --panel-bg: #18181b;
     --border-color: #27272a; 
     --border-hover: #52525b;
     
@@ -28,12 +28,10 @@ body {
 
 .container { max-width: 800px; margin: 0 auto; padding: 3rem 1.5rem; }
 
-/* Header */
 .header { text-align: center; margin-bottom: 2.5rem; }
 .header h1 { font-size: 2.5rem; font-weight: 700; letter-spacing: -0.02em; margin-bottom: 0.5rem; }
 .header p { color: var(--text-muted); font-size: 1rem; }
 
-/* Instructions */
 .instructions {
     background: var(--panel-bg);
     border: 1px solid var(--border-color);
@@ -76,7 +74,6 @@ code {
     .instruction-grid { grid-template-columns: 1fr; }
 }
 
-/* Controls */
 .controls { margin-bottom: 3rem; }
 .input-panel {
     background: var(--panel-bg);
@@ -118,7 +115,6 @@ select:focus, textarea:focus { border-color: var(--accent-blue); outline: none; 
 .divider::before { content: ""; position: absolute; left: 0; top: 50%; width: 100%; height: 1px; background: var(--border-color); }
 .divider span { background: var(--bg-base); padding: 0 0.8rem; position: relative; color: var(--text-muted); font-size: 0.8rem; font-weight: 600; letter-spacing: 0.05em; }
 
-/* Custom File Upload */
 .file-upload-wrapper { position: relative; width: 100%; display: block; }
 .file-upload-wrapper input[type="file"] { 
     position: absolute; 
@@ -139,7 +135,6 @@ select:focus, textarea:focus { border-color: var(--accent-blue); outline: none; 
 }
 .file-upload-wrapper:hover .file-upload-ui { border-color: var(--text-main); color: var(--text-main); }
 
-/* Buttons */
 .btn-group { display: flex; gap: 1rem; margin-top: 1.5rem; width: 100%;}
 .primary-btn {
     flex: 1; padding: 1rem; 
@@ -160,7 +155,6 @@ select:focus, textarea:focus { border-color: var(--accent-blue); outline: none; 
 }
 .secondary-btn:hover { color: var(--danger); border-color: var(--danger); background: rgba(239, 68, 68, 0.1); }
 
-/* Results Section */
 .hidden { display: none !important; }
 
 .results-header {
@@ -198,13 +192,12 @@ select:focus, textarea:focus { border-color: var(--accent-blue); outline: none; 
 .main-stat { border-color: var(--text-main); }
 .main-stat p { color: var(--text-main); }
 
-/* Mobile Card Layout Fix */
 @media (max-width: 600px) {
     .score-cards {
-        grid-template-columns: repeat(2, 1fr); /* Forces exactly 2 columns */
+        grid-template-columns: repeat(2, 1fr);
     }
     .stat-card.main-stat {
-        grid-column: span 2; /* Total Score spans the whole top row */
+        grid-column: span 2;
     }
 }
 
@@ -213,7 +206,6 @@ select:focus, textarea:focus { border-color: var(--accent-blue); outline: none; 
 .text-warning { color: var(--warning); }
 .text-muted { color: var(--text-muted); }
 
-/* Table */
 .table-container {
     background: var(--panel-bg);
     border: 1px solid var(--border-color);
@@ -225,7 +217,6 @@ select:focus, textarea:focus { border-color: var(--accent-blue); outline: none; 
 table { width: 100%; border-collapse: collapse; text-align: left; min-width: 500px;}
 th, td { padding: 1rem 1.2rem; border-bottom: 1px solid var(--border-color); font-size: 0.95rem; text-align: center;}
 
-/* Sticky Table Header (QOL) */
 thead th { 
     position: sticky; top: 0; z-index: 10;
     background: var(--panel-bg); font-weight: 600; 
@@ -244,7 +235,6 @@ tr:last-child td { border-bottom: none; }
 .badge-skipped { background: rgba(161, 161, 170, 0.1); color: var(--text-muted); }
 .badge-cancelled { background: rgba(234, 179, 8, 0.1); color: var(--warning); }
 
-/* Disclaimer Section */
 .disclaimer-container { margin-top: 3rem; }
 .disclaimer-card {
     background: rgba(234, 179, 8, 0.05);
@@ -266,7 +256,6 @@ tr:last-child td { border-bottom: none; }
     .disclaimer-card { flex-direction: column; align-items: stretch; gap: 1rem; text-align: center; }
 }
 
-/* Footer */
 .site-footer {
     text-align: center;
     margin-top: 2rem;
@@ -283,17 +272,14 @@ tr:last-child td { border-bottom: none; }
 }
 .site-footer a:hover { color: var(--accent-blue); }
 
-/* Animations */
 .slide-up { animation: slideUpFade 0.5s cubic-bezier(0.16, 1, 0.3, 1) forwards; opacity: 0; }
 @keyframes slideUpFade {
     from { opacity: 0; transform: translateY(15px); }
     to { opacity: 1; transform: translateY(0); }
 }
 
-/* Default hide the print footer */
 .print-footer { display: none; }
 
-/* Print Styles (QOL) */
 @media print {
     body { background: #fff !important; color: #000 !important; }
     .header, .instructions, .controls, .site-footer, .disclaimer-container, .action-buttons { display: none !important; }

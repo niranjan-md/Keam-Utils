@@ -2,10 +2,27 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <!-- Optimized viewport for Android devices -->
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    
+    <meta name="description" content="Calculate your KEAM 2026 exam score instantly. Paste your CEE Kerala candidate response code and get accurate marks, correct, incorrect, and skipped statistics.">
+    <meta name="keywords" content="KEAM 2026 Score Calculator, KEAM Marks Analyzer, KEAM Answer Key 2026, CEE Kerala Candidate Response, Calculate KEAM Score">
+    <meta name="author" content="NiMD">
+    <link rel="canonical" href="https://keam.nimd.me/2026/calculator/">
+    
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://keam.nimd.me/2026/calculator/">
+    <meta property="og:title" content="KEAM 2026 Score Analyzer">
+    <meta property="og:description" content="Calculate your KEAM 2026 exam score instantly. Paste your CEE Kerala candidate response code and get accurate performance statistics.">
+    <meta property="og:image" content="https://via.placeholder.com/1200x630.png?text=KEAM+2026+Calculator">
+    
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="KEAM 2026 Score Analyzer">
+    <meta name="twitter:description" content="Calculate your KEAM 2026 exam score instantly from your candidate response code.">
+    <meta name="twitter:image" content="https://via.placeholder.com/1200x630.png?text=KEAM+2026+Calculator">
+    
+    <link rel="icon" type="image/png" sizes="64x64" href="https://via.placeholder.com/64x64.png?text=KC">
+
     <title>KEAM 2026 Score Analyzer</title>
-    <!-- Premium minimalist font -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -18,7 +35,6 @@
             <p>The smartest way to calculate your marks. Paste your code or upload your file.</p>
         </header>
 
-        <!-- Instructions -->
         <section class="instructions slide-up" style="animation-delay: 0.1s;">
             <div class="instruction-header">
                 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="16" x2="12" y2="12"></line><line x1="12" y1="8" x2="12.01" y2="8"></line></svg>
@@ -49,22 +65,25 @@
                     <ul class="step-list">
                         <li>
                             <span class="step-number">1</span>
-                            <p>Open the <strong>Candidate Response</strong> page in your browser.</p>
+                            <p>Open your <strong>Candidate Response</strong> page.</p>
                         </li>
                         <li>
                             <span class="step-number">2</span>
-                            <p>Tap the address bar, type <code>view-source:</code> at the very beginning and hit Go.</p>
+                            <p>Tap your browser menu (the <strong>⋮</strong> or <strong>☰</strong> icon) and tap the <strong>View Source</strong> or <strong>Source Code</strong> button.</p>
                         </li>
                         <li>
                             <span class="step-number">3</span>
-                            <p>Select all the text on the screen, copy it, and paste it below.</p>
+                            <p><span style="font-size: 0.85rem;"><em>(Don't have that button? Tap the top address bar, type <code>view-source:</code> at the very beginning intead of <code>https://:</code> of the link, and hit Go.)</em></span></p>
+                        </li>
+                        <li>
+                            <span class="step-number">4</span>
+                            <p>Long-press the code, choose <strong>Select All</strong>, copy it, and paste it below.</p>
                         </li>
                     </ul>
                 </div>
             </div>
         </section>
 
-        <!-- Inputs -->
         <section class="controls slide-up" style="animation-delay: 0.2s;">
             <div class="input-panel">
                 <div class="input-group">
@@ -115,7 +134,6 @@
             </div>
         </section>
 
-        <!-- Results Section -->
         <section class="results hidden" id="results-container">
             <div class="results-header">
                 <h2>Your Calculated Performance</h2>
@@ -166,12 +184,10 @@
                         </tr>
                     </thead>
                     <tbody id="results-body">
-                        <!-- Populated by JS -->
                     </tbody>
                 </table>
             </div>
             
-            <!-- Print Only Footer with Credits & QR Code -->
             <div class="print-footer">
                 <div class="print-footer-text">
                     <h3>KEAM 2026 Score Analyzer</h3>
@@ -184,7 +200,6 @@
             </div>
         </section>
 
-        <!-- Disclaimer Section -->
         <section class="disclaimer-container slide-up" style="animation-delay: 0.3s;">
             <div class="disclaimer-card">
                 <div class="disclaimer-content">
