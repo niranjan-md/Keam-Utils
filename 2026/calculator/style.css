@@ -28,6 +28,14 @@ body {
 
 .container { max-width: 800px; margin: 0 auto; padding: 3rem 1.5rem; }
 
+.top-nav { margin-bottom: 1.5rem; }
+.back-link {
+    display: inline-flex; align-items: center; gap: 0.5rem;
+    color: var(--text-muted); font-size: 0.9rem; font-weight: 500;
+    text-decoration: none; transition: color 0.2s, transform 0.2s;
+}
+.back-link:hover { color: var(--text-main); transform: translateX(-3px); }
+
 .header { text-align: center; margin-bottom: 2.5rem; }
 .header h1 { font-size: 2.5rem; font-weight: 700; letter-spacing: -0.02em; margin-bottom: 0.5rem; }
 .header p { color: var(--text-muted); font-size: 1rem; }
@@ -282,7 +290,7 @@ tr:last-child td { border-bottom: none; }
 
 @media print {
     body { background: #fff !important; color: #000 !important; }
-    .header, .instructions, .controls, .site-footer, .disclaimer-container, .action-buttons { display: none !important; }
+    .top-nav, .header, .instructions, .controls, .site-footer, .disclaimer-container, .action-buttons { display: none !important; }
     .container { max-width: 100% !important; padding: 0 !important; }
     .stat-card { border: 1px solid #ccc; background: #fff; box-shadow: none; break-inside: avoid;}
     .stat-card p, .stat-card h3 { color: #000 !important; }
