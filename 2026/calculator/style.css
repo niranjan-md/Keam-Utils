@@ -181,7 +181,7 @@ select:focus, textarea:focus { border-color: var(--accent-blue); outline: none; 
 
 .score-cards {
     display: grid; 
-    grid-template-columns: repeat(4, 1fr); 
+    grid-template-columns: repeat(3, 1fr); 
     gap: 1rem; 
     margin-bottom: 2rem;
 }
@@ -204,15 +204,32 @@ select:focus, textarea:focus { border-color: var(--accent-blue); outline: none; 
     .score-cards {
         grid-template-columns: repeat(2, 1fr);
     }
-    .stat-card.main-stat {
-        grid-column: span 2;
-    }
 }
 
+.text-accent { color: var(--accent-blue); }
 .text-success { color: var(--success); }
 .text-danger { color: var(--danger); }
 .text-warning { color: var(--warning); }
 .text-muted { color: var(--text-muted); }
+
+.table-controls { margin-bottom: 1rem; }
+.search-input { 
+    width: 100%; padding: 0.8rem 1rem 0.8rem 2.5rem; 
+    background: var(--bg-base) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23a1a1aa' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='11' cy='11' r='8'%3E%3C/circle%3E%3Cline x1='21' y1='21' x2='16.65' y2='16.65'%3E%3C/line%3E%3C/svg%3E") no-repeat 0.8rem center; 
+    border: 1px solid var(--border-color); 
+    border-radius: 8px; color: var(--text-main); 
+    font-size: 0.95rem; transition: border-color 0.2s;
+}
+.search-input:focus { border-color: var(--accent-blue); outline: none; }
+
+.floating-btn {
+    position: fixed; bottom: 2rem; right: 2rem; width: 50px; height: 50px; border-radius: 50%;
+    background: var(--panel-bg); color: var(--text-main); border: 1px solid var(--border-color);
+    display: flex; align-items: center; justify-content: center; cursor: pointer;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.3); transition: all 0.3s ease; z-index: 100;
+}
+.floating-btn:hover { background: var(--border-hover); transform: translateY(-3px); }
+.floating-btn.hidden { opacity: 0; pointer-events: none; transform: translateY(20px); }
 
 .table-container {
     background: var(--panel-bg);
@@ -290,7 +307,7 @@ tr:last-child td { border-bottom: none; }
 
 @media print {
     body { background: #fff !important; color: #000 !important; }
-    .top-nav, .header, .instructions, .controls, .site-footer, .disclaimer-container, .action-buttons { display: none !important; }
+    .top-nav, .header, .instructions, .controls, .site-footer, .disclaimer-container, .action-buttons, .table-controls, .floating-btn { display: none !important; }
     .container { max-width: 100% !important; padding: 0 !important; }
     .stat-card { border: 1px solid #ccc; background: #fff; box-shadow: none; break-inside: avoid;}
     .stat-card p, .stat-card h3 { color: #000 !important; }

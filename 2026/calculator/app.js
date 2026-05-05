@@ -11,12 +11,15 @@ document.addEventListener('DOMContentLoaded', () => {
     
     const resultsContainer = document.getElementById('results-container');
     const resultsBody = document.getElementById('results-body');
+    const searchInput = document.getElementById('search-qno');
+    const backToTopBtn = document.getElementById('back-to-top');
 
     const elTotal = document.getElementById('total-score');
     const elCorrect = document.getElementById('total-correct');
     const elIncorrect = document.getElementById('total-incorrect');
     const elSkipped = document.getElementById('total-skipped');
     const elCancelled = document.getElementById('total-cancelled');
+    const elAccuracy = document.getElementById('total-accuracy');
 
     try {
         const savedShift = localStorage.getItem('keamSelectedShift');
@@ -98,6 +101,7 @@ document.addEventListener('DOMContentLoaded', () => {
     clearBtn.addEventListener('click', () => {
         htmlPasteArea.value = "";
         fileUpload.value = "";
+        searchInput.value = "";
         fileNameDisplay.innerText = "Click to browse or drag file";
         fileNameDisplay.style.color = "var(--text-muted)";
         resultsContainer.classList.add('hidden');
@@ -110,7 +114,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     copyBtn.addEventListener('click', () => {
         const shiftName = shiftSelect.options[shiftSelect.selectedIndex].text;
-        const textToCopy = `🎯 My KEAM 2026 Score\n\n📌 Shift: ${shiftName}\n🏆 Total Score: ${elTotal.innerText}\n\n✅ Correct: ${elCorrect.innerText}\n❌ Incorrect: ${elIncorrect.innerText}\n⏭️ Skipped: ${elSkipped.innerText}\n\nCheck your score here: https://keam.nimd.me/2026/calculator`;
+        const textToCopy = `🎯 My KEAM 2026 Score\n\n📌 Shift: ${shiftName}\n🏆 Total Score: ${elTotal.innerText}\n\n✅ Correct: ${elCorrect.innerText}\n❌ Incorrect: ${elIncorrect.innerText}\n⏭️ Skipped: ${elSkipped.innerText}\n🎯 Accuracy: ${elAccuracy.innerText}%\n\nCheck your score here: https://keam.nimd.me/2026/calculator`;
         
         navigator.clipboard.writeText(textToCopy).then(() => {
             const originalContent = copyBtn.innerHTML;
@@ -125,6 +129,29 @@ document.addEventListener('DOMContentLoaded', () => {
             alert("Failed to copy text. Please manually copy or take a screenshot.");
         });
     });
+
+    // Question Search Filter
+    searchInput.addEventListener('input', (e) => {
+        const term = e.target.value.trim();
+        const rows = resultsBody.querySelectorAll('tr');
+        
+        rows.forEach(row => {
+            const qNoCell = row.querySelector('td:first-child');
+            if (qNoCell) {
+                if (term === "" || qNoCell.innerText === term) {
+                    row.style.display = '';
+                } else {
+                    row.style.display = 'none';
+                }
+            }
+        });
+    });
+
+    // Scroll to Top Logic
+    window.addEventListener('scroll', () => {
+        backToTopBtn.classList.toggle('hidden', window.scrollY < 400);
+    });
+    backToTopBtn.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
 
     function resetButton() {
         calculateBtn.disabled = false;
@@ -203,14 +230,18 @@ document.addEventListener('DOMContentLoaded', () => {
                 `;
             }
 
+            const accuracy = (correct + incorrect) > 0 ? (correct / (correct + incorrect)) * 100 : 0;
+
             animateValue(elTotal, 0, score, 800);
             animateValue(elCorrect, 0, correct, 600);
             animateValue(elIncorrect, 0, incorrect, 600);
             animateValue(elSkipped, 0, skipped, 600);
             animateValue(elCancelled, 0, cancelled, 600);
+            animateValue(elAccuracy, 0, accuracy, 600);
             
             resultsBody.innerHTML = tableRowsHTML;
             
+            searchInput.value = "";
             resetButton();
 
             resultsContainer.classList.remove('hidden');
